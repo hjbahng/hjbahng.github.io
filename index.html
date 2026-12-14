@@ -1,211 +1,231 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <title>Hyojin Bahng</title>
-    <style type="text/css">
-    img.profile {
-	border-radius: 50%;
-	width: 85%; 
-	height: Auto;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hyojin Bahng</title>
+  <meta name="description" content="Hyojin Bahng — Ph.D. candidate at MIT CSAIL working on post-training for long-context, multimodal models.">
+  <meta name="author" content="Hyojin Bahng">
+  <meta property="og:title" content="Hyojin Bahng">
+  <meta property="og:description" content="Ph.D. candidate at MIT CSAIL. Post-training for long-context, multimodal models.">
+  <meta property="og:image" content="https://hjbahng.github.io/images/profile5.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6b6b70;
+      --rule: #e6e6e9;
+      --accent: #4169e1;          /* royal blue */
+      --accent-soft: #eef2fd;
+      --thumb-bg: #f3f3f5;
     }
-    .center {
-        text-align: center;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141416;
+        --text: #ececee;
+        --muted: #9a9aa2;
+        --rule: #2a2a2e;
+        --accent: #7c9cff;
+        --accent-soft: #1a2140;
+        --thumb-bg: #1f1f23;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; }
+
+    /* Header */
+    header { display: flex; gap: 36px; align-items: center; }
+    header .intro { flex: 1; }
+    header img.profile {
+      width: 190px; height: 190px; object-fit: cover;
+      border-radius: 50%; flex-shrink: 0;
+      background: var(--thumb-bg);
+    }
+    h1 {
+      font-weight: 600; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    .role { color: var(--muted); margin: 0 0 14px; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 18px; padding: 0; list-style: none; font-weight: 500; font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; text-transform: lowercase; }
+    .bio p { margin: 0 0 10px; }
+
+    /* Sections */
+    section { margin-top: 48px; }
+    h2 {
+      font-weight: 600; font-size: 20px; letter-spacing: -0.01em;
+      margin: 0 0 18px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .note { color: var(--muted); font-size: 13.5px; margin: -8px 0 18px; }
+
+    /* Publications */
+    .pub { display: flex; gap: 22px; padding: 14px 0; }
+    .pub + .pub { border-top: 1px solid var(--rule); }
+    .thumb {
+      width: 180px; height: 120px; flex-shrink: 0;
+      border-radius: 8px; overflow: hidden;
+      background: #fff; border: 1px solid var(--rule); padding: 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .thumb .ph {
+      color: #8a8a90; font-size: 13px; text-align: center; padding: 8px;
+    }
+    .pub .title { font-weight: 600; margin: 0 0 2px; line-height: 1.4; }
+    .pub .authors { margin: 0 0 2px; font-size: 14.5px; }
+    .pub .authors .me { font-weight: 600; }
+    .pub .venue { color: var(--muted); font-style: italic; margin: 0 0 4px; font-size: 14.5px; }
+    .pub .plinks { font-size: 14px; font-weight: 500; }
+    .pub .plinks a + a::before { content: "/"; color: var(--muted); margin: 0 7px; font-weight: 400; }
+    .tag {
+      display: inline-block; font-size: 11.5px; font-weight: 600; font-style: normal;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 1px 7px; border-radius: 4px; margin-left: 6px; vertical-align: 1px;
     }
 
-    .lead {
-        font-size: 0.95rem;
-        text-align: left;
-    }
-        
-    .subtitle {
-        font-size: 1.7rem;
-        text-align: left;
-    }
-        
-    .title {
-        font-size: 2.2rem;
-        text-align: left;
-    }
-    
-    .ttitle {
-    font-size: 1.2rem;
-    text-align: left;
-    }
-	    
-    </style>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-141257534-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+    /* Lists: experience, education, talks, teaching */
+    .item { display: flex; justify-content: space-between; gap: 20px; padding: 6px 0; }
+    .item .what { flex: 1; }
+    .item .when { color: var(--muted); white-space: nowrap; font-size: 14.5px; }
+    .item .org { font-weight: 600; }
+    .item .sub { color: var(--muted); font-size: 14.5px; }
+    .item .desc { margin: 4px 0 0; font-size: 14.5px; }
+    .block + .block { margin-top: 12px; }
 
-      gtag('config', 'UA-141257534-1');
-    </script>
+    footer { margin-top: 56px; color: var(--muted); font-size: 13px; text-align: center; }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 36px 18px 56px; }
+      header { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
+      header img.profile { width: 140px; height: 140px; }
+      h1 { font-size: 30px; }
+      .pub { flex-direction: column; gap: 10px; }
+      .thumb { width: 100%; height: 160px; }
+      .item { flex-direction: column; gap: 0; }
+    }
+  </style>
 </head>
-
 <body>
-    <div class="container" style="margin-top:10px;">
-        <div class="row">
-            <div class="col-md-2"></div>
-            <div class="col-md-8">
-                <!-- Intro -->
-                <div>
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <img src="images/profile5.png" alt="" class="figure-img img-fluid profile" style="margin:10px;">
-                        </div>
-                        <div class="col" style="margin-top: auto; margin-bottom: auto;">
-                            <header>
-                                <h3 class="title">Hyojin Bahng </h3>
-                                <h3 class="ttitle">PhD Student <br/>
-                                Massachusetts Institute of Technology (MIT)<br/>
-                                bahng at mit dot edu</h3>
-                                <div class="links">
-                                    <a href='https://scholar.google.com/citations?user=qI51abwAAAAJ&hl=en'>[Google Scholar]</a>
-				    <a href='https://github.com/hjbahng'>[Github]</a>
-                                    <a href='https://twitter.com/hyojinbahng'>[Twitter]</a>
-<!--                                     <a href='CV_bahng_public.pdf'>[CV]</a> -->
-                                </div>
-                            </header>
-                        </div>
-                    </div>
-                </div>
-                <!-- About Me -->
-                <hr>
-                <div>
-                    <h3 class="subtitle">About Me</h3>
-                    <p class="lead">
-                        I am a PhD student at <a href='https://www.csail.mit.edu/'>MIT CSAIL</a> advised by <a href='http://web.mit.edu/phillipi/'>Phillip Isola</a>. 
-			    Before joining MIT, I completed my Master's degree at <a href='http://www.korea.edu/mbshome/mbs/en/index.do'>Korea University</a>, advised by <a href='https://sites.google.com/site/jaegulchoo/'>Jaegul Choo</a>.
-                        My research interest lies in the areas of computer vision and deep learning.  
-                    </p>
-                </div>
-                <!-- News -->
-<!--                 <hr>
-                <div>
-                    <h3 class="subtitle">News</h3>
-                    <p class="lead">
-                        <span class="font-weight-bold">[June 2019]</span> We will be presenting our work on few-shot colorization at CVPR, Thursday, June 20, 3:20pm.</br>
-                        <span class="font-weight-bold">[April 2019]</span> I started my internship at Clova AI Research, NAVER.
-                    </p>
-                </div> -->
-                <!-- Papers -->
-                <hr>
-                <div>
-                    <h3 class="subtitle">Papers</h3>
-		    <!-- Visual Prompting -->
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <img src="images/vp.png" alt="" class="figure-img img-fluid" alt="Responsive image" style="margin:10px;">
-                        </div>
-                        <div class="col" style="margin-top: auto; margin-bottom: auto;">
-                            <p class="lead">
-                                <span class="font-weight-bold">Exploring Visual Prompts for Adapting Large-Scale Models</span></br>
-                                <span class="font-weight-bold">Hyojin Bahng</span>, Ali Jahanian, Swami Sankaranarayanan, Phillip Isola</br>
-				<i>Arxiv 2022</i></br>
-                                <a href='https://arxiv.org/abs/2203.17274'>[Paper]</a> 
-		    		<a href='https://hjbahng.github.io/visual_prompting/'>[Webpage]</a> 
-		    		<a href='https://github.com/hjbahng/visual_prompting'>[Code]</a> 
-                            </p>
-                        </div>
-                    </div>
-                    <!-- ReBias -->
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <img src="images/rebis.png" alt="" class="figure-img img-fluid" alt="Responsive image" style="margin:10px;">
-                        </div>
-                        <div class="col" style="margin-top: auto; margin-bottom: auto;">
-                            <p class="lead">
-                                <span class="font-weight-bold">Learning De-biased Representations with Biased Representations</span></br>
-                                <span class="font-weight-bold">Hyojin Bahng</span>, Sanghyuk Chun, Sangdoo Yun, Jaegul Choo, Seong Joon Oh</br>
-				<i>ICML 2020</i></br>
-                                <a href='https://arxiv.org/abs/1910.02806'>[Paper]</a> 
-		    		<a href='https://github.com/clovaai/rebias'>[Code]</a> 
-		    		<a href='https://www.youtube.com/watch?v=lkjMxZDGubA&t=478s'>[Video]</a> 
-                            </p>
-                        </div>
-                    </div>
-                    <!-- XploreGAN -->
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <img src="images/xploregan.png" alt="" class="figure-img img-fluid" alt="Responsive image" style="margin:10px;">
-                        </div>
-                        <div class="col" style="margin-top: auto; margin-bottom: auto;">
-                            <p class="lead">
-                                <span class="font-weight-bold">Exploring Unlabeled Faces for Novel Attribute Discovery</span></br>
-                                <span class="font-weight-bold">Hyojin Bahng</span>, Sunghyo Chung, Seungjoo Yoo, Jaegul Choo</br>
-				<i>CVPR 2020</i></br>
-                                <a href='https://arxiv.org/abs/1912.03085'>[Paper]</a>
-                            </p>
-                        </div>
-                    </div>
-                    <!-- MemoPainter -->
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <img src="images/memopainter.png" alt="" class="figure-img img-fluid" alt="Responsive image" style="margin:10px;">
-                        </div>
-                        <div class="col" style="margin-top: auto; margin-bottom: auto;">
-                            <p class="lead">
-                                <span class="font-weight-bold">Coloring With Limited Data: Few-Shot Colorization via Memory Augmented Networks</span></br>
-                                Seungjoo Yoo, <span class="font-weight-bold">Hyojin Bahng</span>, Sunghyo Chung, Junsoo Lee, Jaehyuk Chang, Jaegul Choo</br>
-				<i>CVPR 2019</i></br>
-                                <a href='http://openaccess.thecvf.com/content_CVPR_2019/html/Yoo_Coloring_With_Limited_Data_Few-Shot_Colorization_via_Memory_Augmented_Networks_CVPR_2019_paper.html'>[Paper]</a> <a href='https://sjooyoo.github.io/MemoPainter_CVPR2019'>[Webpage]</a>
-                            </p>
-                        </div>
-                    </div>
-                    <!-- Text2Colors -->
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <img src="images/text2colors.png" alt="" class="figure-img img-fluid" alt="Responsive image" style="margin:10px;">
-                        </div>
-                        <div class="col" style="margin-top: auto; margin-bottom: auto;">
-                            <p class="lead">
-                                <span class="font-weight-bold">Coloring with Words: Guiding Image Colorization Through Text-based Palette Generation</span></br>
-                                <span class="font-weight-bold">Hyojin Bahng*</span>, Seungjoo Yoo*, Wonwoong Cho*, David K. Park, Ziming Wu, Xiaojuan Ma, Jaegul Choo</br>
-				<i>ECCV 2018</i></br>
-                                <a href='https://arxiv.org/abs/1804.04128'>[Paper]</a> <a href='https://hjbahng.github.io/Text2Colors/'>[Webpage]</a> <a href='https://github.com/awesome-davian/Text2Colors'>[Code]</a>
-                            </p>
-                        </div>
-                    </div>
-                    <!-- Megan -->
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <img src="images/megan.png" alt="" class="figure-img img-fluid" alt="Responsive image" style="margin:10px;">
-                        </div>
-                        <div class="col" style="margin-top: auto; margin-bottom: auto;">
-                            <p class="lead">
-                                <span class="font-weight-bold">MEGAN: Mixture of Experts of Generative Adversarial Networks for Multimodal Image Generation</span></br>
-                                David K. Park, Seungjoo Yoo, <span class="font-weight-bold">Hyojin Bahng</span>, Jaegul Choo, Noseong Park</br>
-				<i>IJCAI 2018</i></br>
-                                <a href='https://arxiv.org/abs/1805.02481'>[Paper]</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Personal -->
-<!--                 <hr>
-                <div>
-                    <h3 class="subtitle">Personal</h3>
-                    <p class="lead">
-                        I love traveling and binge watching Netflix!
-                    </p>
-                </div> -->
-            </div>
-            <div class="col-md-2"></div>
-        </div>
-    </div>
-    <!-- Optional JavaScript -->
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-</body>
+<div class="wrap">
 
+  <header>
+    <div class="intro">
+      <h1>Hyojin Bahng</h1>
+      <p class="role">Ph.D. Candidate, MIT CSAIL</p>
+      <ul class="links">
+        <li><a href="mailto:bahng@mit.edu">Email</a></li>
+        <li><a href="CV.pdf">CV</a></li>
+        <li><a href="https://scholar.google.com/citations?user=qI51abwAAAAJ&amp;hl=en">Scholar</a></li>
+        <li><a href="https://github.com/hjbahng">GitHub</a></li>
+        <li><a href="https://twitter.com/hyojinbahng">Twitter</a></li>
+      </ul>
+      <div class="bio">
+        <p>I am a final year PhD student at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>, advised by <a href="http://web.mit.edu/phillipi/">Phillip Isola</a>. Before MIT, I received my M.S. in Computer Science and Engineering from <a href="https://www.korea.edu/">Korea University</a>, advised by <a href="https://sites.google.com/site/jaegulchoo/">Jaegul Choo</a>.</p>
+        <p>My research focuses on <strong>post-training multimodal models for long-context tasks</strong>, using synthetic data, reward design, and multi-turn RL. I build multimodal agents that actively gather information, reward signals that scale beyond human preference labels, and pixel perturbations for steering model behavior. I am especially interested in building safeguards that infer malicious intent across extended interactions.</p>
+      </div>
+    </div>
+    <img class="profile" src="images/profile5.png" alt="Photo of Hyojin Bahng">
+  </header>
+
+  <section id="publications">
+    <h2>Selected Publications</h2>
+    <p class="note">* equal contribution. Full list on <a href="https://scholar.google.com/citations?user=qI51abwAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+
+    <div class="pub">
+      <div class="thumb"><img src="images/activevision.jpg" alt=""></div>
+      <div>
+        <p class="title">Vision as <em>Efficient</em> Context Gathering</p>
+        <p class="authors"><span class="me">Hyojin Bahng</span>, John Langford, Pratyusha Sharma</p>
+        <p class="venue">Under submission, 2026</p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="images/cyclereward.jpg" alt=""></div>
+      <div>
+        <p class="title">Cycle Consistency as Reward: Learning Image-Text Alignment without Human Preferences</p>
+        <p class="authors"><span class="me">Hyojin Bahng*</span>, Caroline Chan*, Fredo Durand, Phillip Isola</p>
+        <p class="venue">ICCV 2025</p>
+        <p class="plinks"><a href="https://arxiv.org/abs/2506.02095">paper</a><a href="https://cyclereward.github.io/">project</a><a href="https://github.com/hjbahng/cyclereward">code</a></p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="images/modula_light.svg" alt=""></div>
+      <div>
+        <p class="title">Scalable Optimization in the Modular Norm</p>
+        <p class="authors">Tim Large, Yang Liu, Minyoung Huh, <span class="me">Hyojin Bahng</span>, Phillip Isola, Jeremy Bernstein</p>
+        <p class="venue">NeurIPS 2024</p>
+        <p class="plinks"><a href="https://arxiv.org/abs/2405.14813">paper</a><a href="https://docs.modula.systems/">project</a><a href="https://github.com/modula-systems/modula">code</a></p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="images/vp.png" alt=""></div>
+      <div>
+        <p class="title">Exploring Visual Prompts for Adapting Large-Scale Models</p>
+        <p class="authors"><span class="me">Hyojin Bahng</span>, Ali Jahanian*, Swami Sankaranarayanan*, Phillip Isola</p>
+        <p class="venue">arXiv preprint, 2022</p>
+        <p class="plinks"><a href="https://arxiv.org/abs/2203.17274">paper</a><a href="https://hjbahng.github.io/visual_prompting/">project</a><a href="https://github.com/hjbahng/visual_prompting">code</a></p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="images/rebis.png" alt=""></div>
+      <div>
+        <p class="title">Learning De-biased Representations with Biased Representations</p>
+        <p class="authors"><span class="me">Hyojin Bahng</span>, Sanghyuk Chun, Sangdoo Yun, Jaegul Choo, Seong Joon Oh</p>
+        <p class="venue">ICML 2020</p>
+        <p class="plinks"><a href="https://arxiv.org/abs/1910.02806">paper</a><a href="https://github.com/clovaai/rebias">code</a><a href="https://www.youtube.com/watch?v=lkjMxZDGubA&amp;t=478s">video</a></p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="images/xploregan.png" alt=""></div>
+      <div>
+        <p class="title">Exploring Unlabeled Faces for Novel Attribute Discovery</p>
+        <p class="authors"><span class="me">Hyojin Bahng</span>, Sunghyo Chung, Seungjoo Yoo, Jaegul Choo</p>
+        <p class="venue">CVPR 2020</p>
+        <p class="plinks"><a href="https://arxiv.org/abs/1912.03085">paper</a></p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="images/memopainter.png" alt=""></div>
+      <div>
+        <p class="title">Coloring with Limited Data: Few-Shot Colorization via Memory Augmented Networks</p>
+        <p class="authors">Seungjoo Yoo, <span class="me">Hyojin Bahng</span>, Sunghyo Chung, Junsoo Lee, Jaehyuk Chang, Jaegul Choo</p>
+        <p class="venue">CVPR 2019</p>
+        <p class="plinks"><a href="http://openaccess.thecvf.com/content_CVPR_2019/html/Yoo_Coloring_With_Limited_Data_Few-Shot_Colorization_via_Memory_Augmented_Networks_CVPR_2019_paper.html">paper</a><a href="https://sjooyoo.github.io/MemoPainter_CVPR2019/">project</a></p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="images/text2colors.png" alt=""></div>
+      <div>
+        <p class="title">Coloring with Words: Guiding Image Colorization through Text-based Palette Generation</p>
+        <p class="authors"><span class="me">Hyojin Bahng*</span>, Seungjoo Yoo*, Wonwoong Cho*, David K. Park, Ziming Wu, Xiaojuan Ma, Jaegul Choo</p>
+        <p class="venue">ECCV 2018</p>
+        <p class="plinks"><a href="https://arxiv.org/abs/1804.04128">paper</a><a href="https://hjbahng.github.io/Text2Colors/">project</a><a href="https://github.com/awesome-davian/Text2Colors">code</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Last updated December 2026</footer>
+</div>
+</body>
 </html>
